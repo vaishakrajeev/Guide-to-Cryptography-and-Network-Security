@@ -267,7 +267,7 @@ td.mono{font-family:var(--f-mono);font-size:13px}
 
 /* ---------- Chapter colours ---------- */
 #classical{--ch:#e8590c}#maths{--ch:#7048e8}#block{--ch:#1c7ed6}#stream{--ch:#0c8599}#hash{--ch:#2f9e44}#pubkey{--ch:#ae3ec9}
-#sign{--ch:#f08c00}#attacks{--ch:#e03131}#protocols{--ch:#4263eb}#future{--ch:#66a80f}#vehicle{--ch:#1098ad}#lectures{--ch:#d6336c}#about{--ch:#0ca678}#home{--ch:var(--accent)}
+#sign{--ch:#f08c00}#attacks{--ch:#e03131}#protocols{--ch:#4263eb}#future{--ch:#66a80f}#vehicle{--ch:#1098ad}#timeline{--ch:#b5651d}#lectures{--ch:#d6336c}#about{--ch:#0ca678}#home{--ch:var(--accent)}
 section.view{--ch-soft:color-mix(in srgb,var(--ch) 12%,var(--sheet));--ch-ink:color-mix(in srgb,var(--ch) 82%,var(--ink))}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section.view{--ch-ink:color-mix(in srgb,var(--ch) 70%,white)}}
 :root[data-theme="dark"] section.view{--ch-ink:color-mix(in srgb,var(--ch) 70%,white)}
@@ -286,7 +286,7 @@ section.view .ref{border-left-color:var(--ch)}
 section.view .tbl th{background:var(--ch-soft)}
 section.view .btn.pri{background:var(--ch);border-color:var(--ch);color:#fff}
 section.view .lede{border-left:3px solid color-mix(in srgb,var(--ch) 40%,transparent);padding-left:14px}
-.nav a[href="#classical"]{--nc:#e8590c}.nav a[href="#maths"]{--nc:#7048e8}.nav a[href="#block"]{--nc:#1c7ed6}.nav a[href="#stream"]{--nc:#0c8599}.nav a[href="#hash"]{--nc:#2f9e44}.nav a[href="#pubkey"]{--nc:#ae3ec9}.nav a[href="#sign"]{--nc:#f08c00}.nav a[href="#attacks"]{--nc:#e03131}.nav a[href="#protocols"]{--nc:#4263eb}.nav a[href="#future"]{--nc:#66a80f}.nav a[href="#vehicle"]{--nc:#1098ad}.nav a[href="#lectures"]{--nc:#d6336c}.nav a[href="#about"]{--nc:#0ca678}
+.nav a[href="#classical"]{--nc:#e8590c}.nav a[href="#maths"]{--nc:#7048e8}.nav a[href="#block"]{--nc:#1c7ed6}.nav a[href="#stream"]{--nc:#0c8599}.nav a[href="#hash"]{--nc:#2f9e44}.nav a[href="#pubkey"]{--nc:#ae3ec9}.nav a[href="#sign"]{--nc:#f08c00}.nav a[href="#attacks"]{--nc:#e03131}.nav a[href="#protocols"]{--nc:#4263eb}.nav a[href="#future"]{--nc:#66a80f}.nav a[href="#vehicle"]{--nc:#1098ad}.nav a[href="#timeline"]{--nc:#b5651d}.nav a[href="#lectures"]{--nc:#d6336c}.nav a[href="#about"]{--nc:#0ca678}
 
 /* SecOC PDU */
 .pdu{display:flex;flex-wrap:wrap;gap:4px;font:500 12.5px var(--f-mono);margin:12px 0}
@@ -294,6 +294,31 @@ section.view .lede{border-left:3px solid color-mix(in srgb,var(--ch) 40%,transpa
 .pdu .id{background:var(--paper)} .pdu .pl{background:var(--signal-soft);border-color:var(--signal)} .pdu .fv{background:var(--accent-soft);border-color:var(--accent)} .pdu .mac{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .xcp-opt{display:flex;align-items:center;gap:8px;font-size:13.5px}
 .chips .btn[aria-pressed="true"]{background:var(--signal-soft);border-color:var(--signal)}
+
+/* Timeline */
+.tm-cat{display:inline-flex;align-items:center;gap:6px}
+.tm-cat i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.tm-cat[aria-pressed="false"]{opacity:.45}
+.tm-cat[aria-pressed="true"]{border-color:var(--cc)}
+.tm{position:relative;margin-top:14px;padding-left:0}
+.tm-era{font:700 18px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.04em;color:var(--ch-ink);margin:26px 0 10px 0;padding-left:118px}
+.tm-i{position:relative;border:1px solid var(--rule);border-left:4px solid var(--cc);border-radius:8px;background:var(--sheet);margin:0 0 8px 0;transition:box-shadow .3s}
+.tm-i.flash{box-shadow:0 0 0 3px var(--signal)}
+.tm-i summary{display:grid;grid-template-columns:96px 14px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;cursor:pointer;list-style:none}
+.tm-i summary::-webkit-details-marker{display:none}
+.tm-y{font:600 13px/1.4 var(--f-mono);color:var(--ink-2);text-align:right;padding-top:1px}
+.tm-dot{width:12px;height:12px;border-radius:50%;background:var(--cc);margin-top:4px;box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 22%,transparent)}
+.tm-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tm-n{font-weight:600;font-size:15.5px}
+.tm-w{font-size:13.5px;color:var(--ink-2)}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tm-i[open] summary{border-bottom:1px dashed var(--rule)}
+.tm-d{padding:10px 14px 14px 132px;font-size:14px}
+.tm-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.tm-sw ul{margin:4px 0 0;padding-left:18px}.tm-sw li{margin:2px 0}
+.tm-h{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.tm-h.good{color:var(--good)}.tm-h.bad{color:var(--bad)}
+@media (max-width:600px){.tm-era{padding-left:0}.tm-i summary{grid-template-columns:62px 12px minmax(0,1fr);gap:8px}.tm-y{font-size:11.5px}.tm-d{padding-left:14px}.tm-sw{grid-template-columns:minmax(0,1fr)}}
 
 /* About */
 .me-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:18px;margin-top:22px}
@@ -332,8 +357,9 @@ sync();})();
       <a href="#protocols"><span class="n">09</span>Network security protocols</a>
       <a href="#future"><span class="n">10</span>Advanced &amp; post-quantum</a>
       <a href="#vehicle"><span class="n">11</span>Cryptography in the vehicle</a>
-      <a href="#lectures"><span class="n">12</span>Lecture map &amp; sources</a>
-      <a href="#about"><span class="n">13</span>About me</a>
+      <a href="#timeline"><span class="n">12</span>Timeline of cryptosystems</a>
+      <a href="#lectures"><span class="n">13</span>Lecture map &amp; sources</a>
+      <a href="#about"><span class="n">14</span>About me</a>
     </nav>
     <div class="foot">Companion to <a href="https://vaishakrajeev.github.io/Guide-to-Automotive-Electronics/" target="_blank" rel="noopener">Guide to Automotive Electronics</a>.<br>Revised Nov 2026.</div>
   </aside>
@@ -350,6 +376,7 @@ sync();})();
   <h2>Learning path</h2>
   <p>The chapters follow the order in which the ideas depend on each other: the mathematics comes before the algorithms that need it, symmetric ciphers before public-key ones, and the building blocks before the protocols that combine them.</p>
   <div class="path"><a href="#classical">Classical</a><span>→</span><a href="#maths">Maths</a><span>→</span><a href="#block">Block</a><span>→</span><a href="#stream">Stream</a><span>→</span><a href="#hash">Hash &amp; MAC</a><span>→</span><a href="#pubkey">Public key</a><span>→</span><a href="#sign">Signatures &amp; PKI</a><span>→</span><a href="#attacks">Attacks</a><span>→</span><a href="#protocols">Protocols</a><span>→</span><a href="#future">Post-quantum</a><span>→</span><a href="#vehicle">In the vehicle</a></div>
+  <p class="small muted" style="margin-top:10px">New to the subject? Skim the <a href="#timeline">timeline of cryptosystems</a> first for the big picture.</p>
 
   <h2>Chapters</h2>
   <div class="idx">
@@ -364,7 +391,8 @@ sync();})();
     <a href="#protocols" style="--c:#4263eb"><span class="n">CHAPTER 09</span><span class="tt">Network security protocols</span><span class="d">SSL to TLS 1.3, IPsec, PGP and S/MIME, SSH, MACsec, firewalls and intrusion detection.</span><span class="tags"><span>TLS 1.2 vs 1.3 handshake</span></span></a>
     <a href="#future" style="--c:#66a80f"><span class="n">CHAPTER 10</span><span class="tt">Advanced &amp; post-quantum</span><span class="d">Identity-, attribute-based and functional encryption, the quantum threat, ML-KEM, ML-DSA, SLH-DSA and hybrids.</span><span class="tags"><span>LWE toy cipher</span><span>migration timeline</span></span></a>
     <a href="#vehicle" style="--c:#1098ad"><span class="n">CHAPTER 11</span><span class="tt">Cryptography in the vehicle</span><span class="d">Where each algorithm appears in a car: SecOC, UDS 0x27/0x29, secure boot, HSM and SHE, DoIP over TLS, V2X and Plug &amp; Charge.</span><span class="tags"><span>SecOC MAC builder</span></span></a>
-    <a href="#lectures" style="--c:#d6336c"><span class="n">CHAPTER 12</span><span class="tt">Lecture map &amp; sources</span><span class="d">All 60 lectures of the video course mapped to the chapter that covers them, plus the standards used.</span><span class="tags"><span>60 lectures</span><span>standards</span></span></a>
+    <a href="#timeline" style="--c:#b5651d"><span class="n">CHAPTER 12</span><span class="tt">Timeline of cryptosystems</span><span class="d">From the scytale to ML-KEM: when each system appeared, what made it strong, what broke it and how long it lasted.</span><span class="tags"><span>lifespan chart</span><span>55 entries</span><span>filter &amp; search</span></span></a>
+    <a href="#lectures" style="--c:#d6336c"><span class="n">CHAPTER 13</span><span class="tt">Lecture map &amp; sources</span><span class="d">All 60 lectures of the video course mapped to the chapter that covers them, plus the standards used.</span><span class="tags"><span>60 lectures</span><span>standards</span></span></a>
   </div>
 
   <h2>How to use this guide</h2>
@@ -1286,9 +1314,61 @@ sync();})();
   </ol></div>
 </section>
 
+
+<!-- ============ 12 TIMELINE ============ -->
+<section class="view" id="timeline" hidden>
+  <p class="eyebrow">Chapter 12</p>
+  <h1>Timeline of cryptosystems</h1>
+  <p class="lede">Two and a half thousand years of ciphers, hashes and protocols, with what made each one strong, what broke it, and how long it lasted. The pattern repeats: a design is trusted, computing power or a new idea erodes it, and the world spends a decade or more migrating to its replacement.</p>
+  <p class="ref">Dates are first publication or standardisation; "broken" means a practical attack, not a theoretical one. Status reflects guidance as of November 2026 (NIST SP 800-131A, SP 800-57, IETF and NIST PQC publications).</p>
+
+  <h2>How long did they last?</h2>
+  <p>Each bar runs from the year a system was introduced to the year it was practically broken or formally retired. Bars still running are in use today; the hatched tails mark public-key systems that a large quantum computer running Shor's algorithm would break.</p>
+  <figure class="fig" id="tl-life">
+    <div class="fig-h"><span class="cap"><b>Fig. 12.1</b> · Service life of widely deployed cryptosystems, 1970 to today</span>
+      <div class="seg" id="lf-sort"><button aria-pressed="true" data-s="year">By year</button><button aria-pressed="false" data-s="life">By lifespan</button></div></div>
+    <div class="fig-b scroll"><svg class="dg" id="lf-svg" viewBox="0 0 760 560" role="img" aria-label="Lifespan chart of cryptosystems"></svg></div>
+    <div class="fig-f"><span class="chip good">In use</span> <span class="chip warn">Deprecated / legacy</span> <span class="chip bad">Broken</span> Click a bar to open its entry in the timeline below. Lifespans are measured to the first practical attack, which usually comes years before the system finally disappears from deployed products.</div>
+  </figure>
+
+  <h2>The timeline</h2>
+  <div class="ctrls" id="tm-cats" aria-label="Filter by category"></div>
+  <div class="ctrls" style="margin-top:10px">
+    <div class="seg" id="tm-st"><button aria-pressed="true" data-s="all">All</button><button aria-pressed="false" data-s="secure">Secure</button><button aria-pressed="false" data-s="care">Legacy / with care</button><button aria-pressed="false" data-s="broken">Broken</button></div>
+    <input type="text" id="tm-q" placeholder="Search, e.g. RSA, GSM, 2017" style="max-width:240px">
+    <button class="btn" id="tm-open">Expand all</button>
+  </div>
+  <p class="small muted" id="tm-count" style="margin-top:10px"></p>
+  <div class="tm" id="tm-list"></div>
+
+  <h2>Strengths and weaknesses at a glance</h2>
+  <div class="tbl"><table id="tm-cmp"></table></div>
+
+  <h2>Lessons from the timeline</h2>
+  <div class="cols">
+    <div><h3>Secret designs fail</h3><p>Enigma, A5/1, KeeLoq, DST40, Hitag2 and Megamos Crypto were all proprietary, and all fell once someone reverse-engineered them. Every algorithm on the "secure" list was published and attacked in the open for years before it was trusted. Kerckhoffs said this in 1883.</p></div>
+    <div><h3>Key length erodes with time</h3><p>DES's 56 bits were adequate in 1977 and searchable in days by 1998. Any fixed key length loses about one bit of margin every year or two as computing gets cheaper, which is why standards set a security level (112, 128 bits) and revise it.</p></div>
+    <div><h3>Warnings come long before breaks</h3><p>MD5 had theoretical weaknesses in 1996 and practical collisions in 2004; SHA-1 had warnings in 2005 and a collision in 2017. The time to migrate is when the first credible weakness appears, not when the demonstration lands.</p></div>
+    <div><h3>Protocols and implementations break more often</h3><p>AES and RSA have survived decades, but WEP, SSL 3.0, TLS 1.0's CBC mode, PKCS#1 v1.5 padding and countless implementations have not. Most real-world breaks come from how a sound algorithm is used.</p></div>
+    <div><h3>Migrations take a decade or more</h3><p>SHA-1 was deprecated by NIST in 2011 and will be fully retired only by 2030. TLS 1.0 lived 22 years. Post-quantum migration is starting now for systems, like cars, that must stay secure into the 2040s.</p></div>
+    <div><h3>Even new designs can fall suddenly</h3><p>SIKE reached the fourth round of the NIST post-quantum competition and was then broken in 2022 in about an hour on one laptop core. Diversity (lattices, hashes, codes) and hybrids with classical algorithms are the hedge.</p></div>
+  </div>
+
+  <div class="car"><svg aria-hidden="true"><use href="#i-car"/></svg><div><b class="h">In the vehicle</b>
+    <p>The automotive entries in the timeline tell the same story in miniature: proprietary immobiliser and keyless-entry ciphers from the 1990s were broken one after another between 2005 and 2015, and the industry moved to AES-based SHE and HSMs, published protocols (SecOC, ISO 15118, IEEE 1609.2) and regulation (UN R155). The next step on the timeline is post-quantum readiness for vehicles still on the road in 2040.</p></div></div>
+
+  <div class="revise"><h2>Revise in 60 seconds</h2><ol>
+    <li>Classical ciphers fell to frequency analysis (Al-Kindi, 9th century) and key-length analysis (Kasiski, 1863).</li>
+    <li>1970s revolution: DES (1977), Diffie–Hellman (1976), RSA (1977).</li>
+    <li>Broken: DES 1998, WEP 2001, MD5 2004, SHA-1 2017, SIKE 2022. Retired: SSL, TLS 1.0/1.1, RC4, 3DES.</li>
+    <li>Standing today: AES, ChaCha20, SHA-2, SHA-3, HMAC, CMAC, RSA ≥ 2048, ECC, TLS 1.3.</li>
+    <li>2024: ML-KEM, ML-DSA, SLH-DSA standardised. RSA and ECC are on a timetable to be phased out by 2035.</li>
+  </ol></div>
+</section>
+
 <!-- ============ 12 LECTURES ============ -->
 <section class="view" id="lectures" hidden>
-  <p class="eyebrow">Chapter 12</p>
+  <p class="eyebrow">Chapter 13</p>
   <h1>Lecture map &amp; sources</h1>
   <p class="lede">Every lecture of the video course and the chapter of this guide that covers it. The course order is kept in the table, so you can follow the videos and use the guide alongside them.</p>
   <p class="ref">Course: NPTEL, <i>Internetwork Security / Cryptography and Network Security</i>, Prof. Sourav Mukhopadhyay, Department of Mathematics, IIT Kharagpur · <a href="https://www.youtube.com/playlist?list=PLJ5C_6qdAvBFAuGoLC2wFGruY_E2gYtev" target="_blank" rel="noopener">Watch the playlist on YouTube</a></p>
@@ -1428,6 +1508,122 @@ function randPrime(bits){for(;;){const c=randBig(bits)|1n;if(isPrime(c))return c
 return {hex,unhex,utf8,xtime,gmul,SBOX,INV,expandKey,subBytes,shiftRows,mixColumns,addRK,aesEnc,cmac,sha256,mod,modpow,egcd,gcd,modinv,isPrime,randPrime,randBig};
 })();
 
+
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT={classical:['Classical','#e8590c'],sym:['Symmetric','#1c7ed6'],hash:['Hash & MAC','#2f9e44'],pk:['Public key','#ae3ec9'],proto:['Protocols','#4263eb'],pqc:['Post-quantum','#66a80f'],auto:['Automotive','#1098ad'],ms:['Milestones','#868e96']};
+const ST={secure:['Secure','good'],care:['Legacy / with care','warn'],broken:['Broken','bad'],ms:['Milestone','']};
+/* y: year (negative = BC). life: [from, to|null, how] for the lifespan chart. */
+const D=[
+{y:-450,yl:'c. 5th c. BC',n:'Scytale',c:'classical',s:'broken',who:'Sparta',w:'Transposition: a strip wound round a rod of fixed diameter.',p:['Simple: needs only a rod of the right diameter'],m:['The key is just the rod diameter: a handful of possibilities','Letter frequencies are unchanged, revealing that it is a transposition'],f:'Trivial to break by trying rod sizes.',ch:'classical'},
+{y:-50,yl:'c. 50 BC',n:'Caesar cipher',c:'classical',s:'broken',who:'Julius Caesar',w:'Shift every letter by a fixed amount (Caesar used 3).',p:['Fast to use by hand'],m:['Only 25 useful keys','Preserves letter frequencies'],f:'Broken by trying all keys; frequency analysis shows the shift instantly.',ch:'classical'},
+{y:850,yl:'c. 850',n:'Frequency analysis',c:'ms',s:'ms',who:'Al-Kindi',w:'The first documented method for breaking substitution ciphers, by matching letter frequencies to the language.',p:[],m:[],f:'Made every mono-alphabetic cipher insecure, however large its key space.',ch:'classical'},
+{y:1553,yl:'1553 / 1586',n:'Vigenère cipher',c:'classical',s:'broken',who:'Bellaso; later credited to Blaise de Vigenère',w:'Poly-alphabetic: a repeating keyword selects a different Caesar shift for each letter.',p:['Flattens letter frequencies','Called "le chiffre indéchiffrable" for three centuries'],m:['The keyword repeats, so the text splits into interleaved Caesar ciphers'],f:'Broken by Babbage (c. 1854, unpublished) and Kasiski (1863) by finding the key length.',ch:'classical'},
+{y:1854,yl:'1854',n:'Playfair',c:'classical',s:'broken',who:'Charles Wheatstone, promoted by Lord Playfair',w:'Encrypts pairs of letters on a 5×5 key square.',p:['Hides single-letter frequencies','Fast in the field: used by the British in the Boer War and WWI'],m:['Digraph frequencies still leak','A pair and its reverse encrypt to reversed pairs'],f:'Broken routinely with digraph statistics; a cipher for tactical messages only.',ch:'classical'},
+{y:1883,yl:'1883',n:"Kerckhoffs' principles",c:'ms',s:'ms',who:'Auguste Kerckhoffs',w:'A cipher must stay secure even if the enemy knows everything about it except the key.',p:[],m:[],f:'The founding rule of modern cryptographic design.',ch:'classical'},
+{y:1917,yl:'1917',n:'One-time pad (Vernam)',c:'sym',s:'care',who:'Gilbert Vernam, Joseph Mauborgne',w:'XOR the message with a truly random key as long as the message, used once.',p:['Perfect secrecy, proven by Shannon in 1949','Unbreakable by any amount of computation'],m:['Key as long as all the data ever sent','Reusing the pad is fatal (VENONA)','No integrity: bits can be flipped undetected'],f:'Secure in theory, impractical at scale. Used for diplomatic hotlines.',ch:'classical'},
+{y:1918,yl:'1918',n:'Enigma',c:'classical',s:'broken',who:'Arthur Scherbius; German military from the late 1920s',w:'Electromechanical rotor machine: each key press steps the rotors, giving a new substitution for every letter.',p:['About 10²⁰ settings in the three-rotor army version with plugboard','Fast, portable, period-long substitutions'],m:['No letter ever encrypts to itself','Operator habits: repeated message keys, predictable phrases (cribs)'],f:'Broken by Polish Cipher Bureau (Rejewski, 1932), then at Bletchley Park with the Bombe.',ch:'classical'},
+{y:1929,yl:'1929',n:'Hill cipher',c:'classical',s:'broken',who:'Lester Hill',w:'Encrypts blocks of letters by multiplying with a key matrix mod 26.',p:['First practical cipher built on linear algebra; good diffusion within a block'],m:['Purely linear: a few known plaintext blocks give the key by solving equations'],f:'Broken by known-plaintext attack. Its lesson: a cipher needs nonlinearity.',ch:'classical'},
+{y:1949,yl:'1949',n:'Shannon: secrecy systems',c:'ms',s:'ms',who:'Claude Shannon',w:'Defines perfect secrecy, proves the one-time pad achieves it, and names confusion and diffusion.',p:[],m:[],f:'Cryptography becomes a mathematical science.',ch:'block'},
+{y:1976,yl:'1976',n:'Diffie–Hellman',c:'pk',s:'secure',who:'Whitfield Diffie, Martin Hellman (Merkle)',w:'Two parties agree on a shared secret over a public channel using modular exponentiation.',p:['No prior shared secret needed','Ephemeral use gives forward secrecy','Still the core of TLS 1.3 (as ECDHE)'],m:['Unauthenticated: open to man-in-the-middle','Small or export-grade groups broken (Logjam, 2015)','Broken by Shor\'s algorithm on a quantum computer'],f:'Secure with ≥ 2048-bit groups or elliptic curves, and authentication.',ch:'pubkey',life:[1976,null,'pq']},
+{y:1977,yl:'1977',n:'DES',c:'sym',s:'broken',who:'IBM, NBS (FIPS 46)',w:'64-bit block, 56-bit key, 16-round Feistel network.',p:['Very well studied; no practical shortcut found in 20 years','S-boxes resisted differential cryptanalysis'],m:['56-bit key is too short','64-bit block'],f:'Brute-forced by EFF "Deep Crack" in 56 hours (1998), 22 hours with distributed.net (1999).',ch:'block',life:[1977,1998,'broken']},
+{y:1977.5,yl:'1977',n:'RSA',c:'pk',s:'secure',who:'Rivest, Shamir, Adleman (Clifford Cocks at GCHQ, 1973, classified)',w:'Public-key encryption and signatures based on the difficulty of factoring n = pq.',p:['Encryption and signatures from one primitive','Very fast verification','Nearly 50 years of scrutiny'],m:['Large keys (3072 bits for 128-bit security)','Textbook RSA is malleable; PKCS#1 v1.5 padding oracles (Bleichenbacher, 1998)','Weak key generation (ROCA, 2017)','Broken by Shor\'s algorithm'],f:'Secure at ≥ 2048 bits with OAEP/PSS. The largest public factoring record is RSA-250 (829 bits, 2020).',ch:'pubkey',life:[1977,null,'pq']},
+{y:1978,yl:'1978',n:'Merkle–Hellman knapsack',c:'pk',s:'broken',who:'Ralph Merkle, Martin Hellman',w:'Public-key encryption from a disguised easy subset-sum problem.',p:['Fast encryption'],m:['The disguise leaves exploitable structure'],f:'Broken by Shamir in 1982; later variants also fell to lattice reduction.',ch:'pubkey',life:[1978,1982,'broken']},
+{y:1978.3,yl:'1978',n:'McEliece',c:'pqc',s:'secure',who:'Robert McEliece',w:'Public-key encryption hiding a Goppa error-correcting code.',p:['Unbroken for over 45 years, including against quantum algorithms','Fast encryption and decryption'],m:['Huge public keys (hundreds of kilobytes to a megabyte)'],f:'Classic McEliece remains a conservative post-quantum option and is being standardised by ISO.',ch:'future'},
+{y:1979,yl:'1979',n:'Shamir secret sharing',c:'pk',s:'secure',who:'Adi Shamir',w:'Split a secret into n shares so that any k recover it and k−1 reveal nothing.',p:['Information-theoretically secure','Simple polynomial arithmetic'],m:['No protection against a dealer or share-holder who cheats (needs verifiable variants)'],f:'Used for root-key ceremonies and HSM backups.',ch:'sign'},
+{y:1985,yl:'1985',n:'Elliptic-curve cryptography',c:'pk',s:'secure',who:'Neal Koblitz, Victor Miller (independently)',w:'Diffie–Hellman, ElGamal and DSA moved into elliptic-curve groups.',p:['256-bit keys match RSA-3072','Fast and small: ideal for embedded hardware'],m:['Implementation pitfalls: invalid-curve attacks, nonce reuse in ECDSA','Broken by Shor\'s algorithm'],f:'Standard in TLS, V2X, ISO 15118 and digital keys.',ch:'pubkey',life:[1985,null,'pq']},
+{y:1985.5,yl:'1985',n:'ElGamal',c:'pk',s:'care',who:'Taher ElGamal',w:'Randomised public-key encryption and signatures based on the discrete logarithm.',p:['Randomised: the same message encrypts differently each time','Basis of DSA'],m:['Ciphertext twice the message size','Malleable without extra padding'],f:'Mostly superseded by ECIES and by DSA/ECDSA for signatures.',ch:'pubkey'},
+{y:1987,yl:'1987',n:'A5/1 (GSM)',c:'sym',s:'broken',who:'GSM designers, kept secret',w:'Stream cipher of three clock-controlled LFSRs for 2G mobile calls.',p:['Cheap in 1980s handset hardware'],m:['Secret design; leaked in 1994, fully reverse-engineered in 1999','64-bit key, small state'],f:'Real-time attacks from 2000 (Biryukov, Shamir, Wagner); rainbow tables published in 2009.',ch:'stream',life:[1987,2000,'broken']},
+{y:1987.4,yl:'1987',n:'RC4',c:'sym',s:'broken',who:'Ron Rivest (RSA Security), leaked 1994',w:'Byte-oriented stream cipher built on a secret permutation.',p:['Tiny and very fast in software','Once used in SSL/TLS, WEP and WPA'],m:['Biased keystream bytes','Weak key scheduling with related keys'],f:'Broke WEP (2001); prohibited in TLS by RFC 7465 (2015).',ch:'stream',life:[1987,2015,'broken']},
+{y:1991,yl:'1991',n:'PGP',c:'proto',s:'secure',who:'Phil Zimmermann',w:'Hybrid e-mail encryption and signing with a web of trust.',p:['End-to-end: protects messages even on untrusted servers','Standardised as OpenPGP (RFC 4880, RFC 9580 in 2024)'],m:['Hard to use correctly; poor key management','EFAIL (2018): mail clients leaked plaintext'],f:'Sound cryptography with usability problems; widely used to sign software releases.',ch:'protocols'},
+{y:1992,yl:'1992',n:'MD5',c:'hash',s:'broken',who:'Ron Rivest (RFC 1321)',w:'128-bit Merkle–Damgård hash.',p:['Fast','Still fine as a non-security checksum'],m:['128-bit output: 64-bit collision bound','Weak compression function (Dobbertin, 1996)'],f:'Practical collisions in 2004 (Wang et al.); the Flame malware forged a Microsoft certificate with an MD5 collision in 2012.',ch:'hash',life:[1992,2004,'broken']},
+{y:1994,yl:'1994',n:"Shor's algorithm",c:'ms',s:'ms',who:'Peter Shor',w:'A quantum algorithm that factors and computes discrete logarithms in polynomial time.',p:[],m:[],f:'Sets the clock for replacing RSA, DH and ECC. Grover (1996) halves symmetric key strength.',ch:'future'},
+{y:1994.5,yl:'1994',n:'DSA',c:'pk',s:'care',who:'NIST, FIPS 186',w:'Digital Signature Algorithm over a prime-order subgroup of ℤp*.',p:['Short signatures','Patent-free US standard'],m:['Needs a perfect random nonce per signature','Superseded by ECDSA/EdDSA'],f:'Removed from FIPS 186-5 (2023) for generating new signatures.',ch:'sign',life:[1994,2023,'retired']},
+{y:1995,yl:'1995',n:'SHA-1',c:'hash',s:'broken',who:'NSA, NIST (FIPS 180-1)',w:'160-bit Merkle–Damgård hash.',p:['Was the internet default for over a decade'],m:['80-bit collision bound reduced to about 2⁶³ by cryptanalysis'],f:'First collision "SHAttered" (2017); chosen-prefix collisions (2020). NIST retires it fully by 2030.',ch:'hash',life:[1995,2017,'broken']},
+{y:1995.4,yl:'1995',n:'SSL 2.0 / 3.0',c:'proto',s:'broken',who:'Netscape',w:'The first widely deployed transport encryption for the web (SSL 3.0 in 1996).',p:['Brought encryption to e-commerce'],m:['SSL 2.0: weak MACs, no handshake protection','SSL 3.0: CBC padding not checked'],f:'POODLE (2014) ended SSL 3.0; both prohibited (RFC 6176, RFC 7568).',ch:'protocols',life:[1995,2014,'broken']},
+{y:1995.6,yl:'1995',n:'SSH',c:'proto',s:'secure',who:'Tatu Ylönen',w:'Encrypted remote login replacing telnet and rlogin; SSH-2 standardised in 2006.',p:['Host keys and public-key login','Modern versions use Curve25519, ChaCha20-Poly1305 and hybrid post-quantum key exchange'],m:['SSH-1 had design flaws','Trust-on-first-use of host keys'],f:'SSH-2 remains secure and current.',ch:'protocols'},
+{y:1996,yl:'1996–97',n:'HMAC',c:'hash',s:'secure',who:'Bellare, Canetti, Krawczyk (RFC 2104)',w:'Keyed MAC built from any hash: H((K⊕opad) ‖ H((K⊕ipad) ‖ m)).',p:['Security proof','Immune to length extension','Still secure with MD5 or SHA-1 inside, though not recommended'],m:['Needs a hash call per block: slower than CMAC in AES hardware'],f:'In TLS, IPsec, JWT and HKDF key derivation.',ch:'hash'},
+{y:1997,yl:'1997',n:'WEP',c:'proto',s:'broken',who:'IEEE 802.11',w:'Wi-Fi encryption with RC4 and a 24-bit IV prepended to the key.',p:['Simple enough for early Wi-Fi hardware'],m:['IV too short, reused quickly','CRC-32 instead of a MAC','RC4 related-key weakness'],f:'Broken by Fluhrer–Mantin–Shamir (2001); cracked in under a minute by 2007. Replaced by WPA2 (2004) and WPA3 (2018).',ch:'stream',life:[1997,2001,'broken']},
+{y:1986,yl:'mid-1980s',n:'KeeLoq',c:'auto',s:'broken',who:'Nanoteq; used by Microchip in remote keyless entry',w:'Proprietary 32-bit block cipher with a 64-bit key, used in car and garage remotes.',p:['Very small hardware','Rolling codes stopped simple replay'],m:['Secret design, leaked in 2006','Manufacturer key shared across many devices'],f:'Cryptanalysis from 2007; side-channel attacks recovered manufacturer keys from a few power traces (2008).',ch:'attacks'},
+{y:1999,yl:'1999',n:'Triple DES',c:'sym',s:'care',who:'ANSI X9.52, FIPS 46-3',w:'DES applied three times (encrypt–decrypt–encrypt).',p:['Reused DES hardware','No practical break of the cipher'],m:['Slow','64-bit block: Sweet32 (2016) after ~2³² blocks','Meet-in-the-middle limits it to 112 bits'],f:'NIST disallowed 3DES encryption after 2023. Lingers in payments and older automotive diagnostics.',ch:'block',life:[1999,2023,'retired']},
+{y:1999.4,yl:'1999',n:'TLS 1.0',c:'proto',s:'broken',who:'IETF (RFC 2246)',w:'SSL 3.0 standardised and renamed.',p:['Widely interoperable'],m:['Predictable CBC IVs (BEAST, 2011)','MAC-then-encrypt padding oracles','Allowed RC4 and export ciphers'],f:'Deprecated with TLS 1.1 by RFC 8996 (2021).',ch:'protocols',life:[1999,2021,'retired']},
+{y:1999.7,yl:'1999–2000',n:'ECDSA',c:'pk',s:'secure',who:'ANSI X9.62, FIPS 186-2',w:'DSA on elliptic curves.',p:['64-byte signatures at 128-bit security','Hardware support in automotive HSMs'],m:['Nonce reuse or bias leaks the private key (PlayStation 3, 2010)','Broken by Shor\'s algorithm'],f:'Secure with RFC 6979 deterministic nonces; used in V2X and Plug & Charge.',ch:'sign'},
+{y:2001,yl:'2001',n:'AES (Rijndael)',c:'sym',s:'secure',who:'Joan Daemen, Vincent Rijmen; NIST FIPS 197',w:'128-bit block substitution–permutation network, 128/192/256-bit keys.',p:['Won an open five-year competition','Best known attack (biclique, 2011) saves only about 2 bits','Hardware instructions in almost every CPU and HSM'],m:['Table-based software leaks through cache timing','Grover\'s algorithm: prefer AES-256 for long-term secrets'],f:'The world\'s default cipher.',ch:'block',life:[2001,null,'ok']},
+{y:2001.4,yl:'2001',n:'SHA-2',c:'hash',s:'secure',who:'NSA, NIST (FIPS 180-2)',w:'SHA-224/256/384/512 with larger state and more rounds than SHA-1.',p:['No practical attacks after 25 years','Hardware support everywhere'],m:['Merkle–Damgård: length extension (use HMAC for keyed hashing)'],f:'The default hash; SHA-384 for long-term and quantum margins.',ch:'hash',life:[2001,null,'ok']},
+{y:2001.7,yl:'2001',n:'Identity-based encryption',c:'pk',s:'care',who:'Shamir (idea, 1984); Boneh–Franklin (2001)',w:'An identity string is the public key; a key generator issues the private keys.',p:['No certificates to look up'],m:['Key escrow: the generator can decrypt everything','Pairing-based, so not post-quantum'],f:'Niche deployments; its ideas led to attribute-based and functional encryption.',ch:'future'},
+{y:2005,yl:'2005',n:'CMAC',c:'hash',s:'secure',who:'Iwata, Kurosawa (OMAC, 2003); NIST SP 800-38B',w:'CBC-MAC with subkeys on the final block, secure for any message length.',p:['Only needs the AES engine','Security proof'],m:['Serial: cannot be parallelised','Truncated tags trade security for bandwidth'],f:'The MAC inside SecOC, SHE and many ECU authentication schemes.',ch:'hash'},
+{y:2005.3,yl:'2005',n:'DST40 immobiliser',c:'auto',s:'broken',who:'Texas Instruments',w:'Proprietary 40-bit cipher in car immobiliser keys and fuel-payment tags.',p:['Very low power for passive transponders'],m:['40-bit key','Secret design'],f:'Reverse-engineered and cracked by Johns Hopkins and RSA Labs in 2005.',ch:'attacks'},
+{y:2005.6,yl:'2005',n:'Learning with errors',c:'pqc',s:'secure',who:'Oded Regev',w:'Hardness of solving noisy linear equations, reducible to worst-case lattice problems.',p:['Believed quantum-resistant','Flexible: encryption, signatures, homomorphic encryption'],m:['Larger keys and ciphertexts than ECC'],f:'Foundation of ML-KEM and ML-DSA.',ch:'future'},
+{y:2007,yl:'2007',n:'AES-GCM',c:'sym',s:'secure',who:'McGrew, Viega; NIST SP 800-38D',w:'Counter mode encryption plus a GHASH authentication tag (AEAD).',p:['Encryption and integrity in one pass','Parallel; hardware-accelerated'],m:['Nonce reuse destroys both confidentiality and authentication','Short tags weaken quickly'],f:'The default cipher suite in TLS 1.3, IPsec and MACsec.',ch:'block'},
+{y:2008,yl:'2008',n:'TLS 1.2',c:'proto',s:'care',who:'IETF (RFC 5246)',w:'Added AEAD cipher suites and SHA-256.',p:['Secure with ECDHE + AEAD suites'],m:['Many legacy options remain negotiable','RSA key transport has no forward secrecy'],f:'Acceptable when restricted to modern suites; being replaced by 1.3.',ch:'protocols',life:[2008,null,'care']},
+{y:2008.5,yl:'2008',n:'ChaCha20 (Salsa20 family)',c:'sym',s:'secure',who:'Daniel J. Bernstein',w:'Add–rotate–XOR stream cipher; paired with Poly1305 as an AEAD (RFC 8439).',p:['Fast and constant-time in software without AES hardware','Large security margin'],m:['Nonce must never repeat under a key'],f:'In TLS 1.3, SSH and WireGuard.',ch:'stream'},
+{y:2009,yl:'2009',n:'SHE specification',c:'auto',s:'secure',who:'HIS (German OEM consortium)',w:'Secure Hardware Extension: an AES-128 engine and protected key slots on the microcontroller.',p:['Keys never leave hardware','Secure boot by CMAC','Cheap enough for body ECUs'],m:['Symmetric only (no public-key operations)','Few key slots; no post-quantum path'],f:'Widely deployed; HSMs (EVITA, from 2011) extend it with ECC and RSA.',ch:'vehicle'},
+{y:2011,yl:'2011',n:'Ed25519',c:'pk',s:'secure',who:'Bernstein, Duif, Lange, Schwabe, Yang (RFC 8032)',w:'Edwards-curve signatures with deterministic nonces.',p:['Fast, compact, constant-time by design','No nonce-reuse failures'],m:['Broken by Shor\'s algorithm','Late arrival in some automotive and FIPS stacks'],f:'Standard in SSH, Signal and allowed in FIPS 186-5.',ch:'sign'},
+{y:2012,yl:'2012',n:'Hitag2',c:'auto',s:'broken',who:'NXP (Philips)',w:'Proprietary 48-bit stream cipher in immobilisers and remote keyless entry.',p:['Low-cost transponder hardware'],m:['48-bit state','Secret design, reverse-engineered'],f:'Key recovered in 360 seconds (Verdult, Garcia, Balasch, 2012); keyless-entry attacks on many models (2016).',ch:'attacks'},
+{y:2013,yl:'2013–15',n:'Megamos Crypto',c:'auto',s:'broken',who:'EM Microelectronic',w:'Proprietary immobiliser cipher used by many car brands.',p:['Low-cost transponder'],m:['Secret design','Weak cipher and key-update design'],f:'Broken by Verdult, Garcia and Ege, recovering the key after about half an hour of radio contact with the transponder; publication delayed by a court injunction from 2013 until 2015.',ch:'attacks'},
+{y:2014,yl:'2014',n:'AUTOSAR SecOC',c:'auto',s:'secure',who:'AUTOSAR (Release 4.2)',w:'Authenticates bus messages with a freshness value and a truncated MAC.',p:['Standardised, uses vetted AES-CMAC','Fits classic CAN with truncation'],m:['No confidentiality','Truncated MACs and freshness sync need careful configuration'],f:'Deployed on safety-relevant CAN and Ethernet signals.',ch:'vehicle'},
+{y:2015,yl:'2015',n:'SHA-3 (Keccak)',c:'hash',s:'secure',who:'Bertoni, Daemen, Peeters, Van Assche; NIST FIPS 202',w:'Sponge construction from an open competition (2007–2012).',p:['Different design from SHA-2: a hedge','No length extension','SHAKE gives any output length'],m:['Slower than SHA-2 in software without hardware support'],f:'Used inside ML-KEM and ML-DSA.',ch:'hash'},
+{y:2016,yl:'2016',n:'NIST PQC competition',c:'ms',s:'ms',who:'NIST',w:'Open call for quantum-resistant key encapsulation and signatures; 82 submissions.',p:[],m:[],f:'Led to FIPS 203, 204 and 205 in 2024.',ch:'future'},
+{y:2018,yl:'2018',n:'TLS 1.3',c:'proto',s:'secure',who:'IETF (RFC 8446)',w:'Redesigned handshake: ephemeral key exchange only, AEAD only, one round trip.',p:['Forward secrecy always','Handshake encrypted after ServerHello','Formally analysed during design'],m:['0-RTT data can be replayed'],f:'Default on the web; required by ISO 15118-20 for EV charging.',ch:'protocols',life:[2018,null,'ok']},
+{y:2020,yl:'2020',n:'UN R155 / R156',c:'auto',s:'ms',who:'UNECE WP.29',w:'Regulations requiring a cybersecurity and a software-update management system.',p:[],m:[],f:'Mandatory for all new vehicles in the EU and other contracting parties from July 2024.',ch:'vehicle'},
+{y:2022,yl:'2022',n:'SIKE',c:'pqc',s:'broken',who:'Jao, De Feo and others (SIDH, 2011)',w:'Isogeny-based key encapsulation with very small keys; a NIST round-4 candidate.',p:['Smallest post-quantum keys and ciphertexts'],m:['Relied on extra torsion-point information'],f:'Broken classically by Castryck and Decru in July 2022, in about an hour on one core.',ch:'future',life:[2011,2022,'broken']},
+{y:2023,yl:'2023',n:'Ascon',c:'sym',s:'secure',who:'Dobraunig, Eichlseder, Mendel, Schläffer',w:'Lightweight AEAD and hash based on a 320-bit permutation.',p:['Small and fast on microcontrollers','Side-channel-friendly design'],m:['128-bit security level only'],f:'Selected by NIST for lightweight cryptography in 2023, standardised in SP 800-232 (2025). A candidate for constrained ECUs and sensors.',ch:'block'},
+{y:2024,yl:'2024',n:'ML-KEM, ML-DSA, SLH-DSA',c:'pqc',s:'secure',who:'NIST FIPS 203, 204, 205 (Kyber, Dilithium, SPHINCS+)',w:'The first post-quantum standards: lattice KEM and signatures, plus a hash-based signature.',p:['Believed secure against quantum computers','ML-KEM is fast, often faster than ECDH'],m:['Kilobyte-sized keys, ciphertexts and signatures','Young: implementations still maturing'],f:'Already used in hybrid TLS 1.3 key exchange (X25519MLKEM768).',ch:'future',life:[2024,null,'ok']},
+{y:2025,yl:'2025',n:'HQC selected',c:'pqc',s:'secure',who:'NIST',w:'Code-based KEM chosen as a backup to ML-KEM, built on different mathematics.',p:['Diversity: unaffected by a lattice breakthrough'],m:['Larger than ML-KEM'],f:'NIST planned a draft standard about a year after selection and a final standard in 2027.',ch:'future'}
+];
+D.sort((a,b)=>a.y-b.y);
+
+/* ---- lifespan chart ---- */
+const NOW=2026,X0=1970,X1=2032;
+function life(){const sort=document.querySelector('#lf-sort [aria-pressed="true"]').dataset.s;
+ let L=D.filter(d=>d.life).map(d=>({d,from:d.life[0],to:d.life[1]??NOW,how:d.life[2]}));
+ if(sort==='life')L.sort((a,b)=>(b.to-b.from)-(a.to-a.from));
+ const left=170,right=740,rh=20,top=34,sx=y=>left+(y-X0)/(X1-X0)*(right-left),Hh=top+L.length*rh+30;
+ const svg=$('#lf-svg');svg.setAttribute('viewBox',`0 0 760 ${Hh}`);
+ let s='';for(let y=1970;y<=2030;y+=10)s+=`<line class="grid" x1="${sx(y)}" x2="${sx(y)}" y1="${top-8}" y2="${Hh-24}"/><text class="lbl" x="${sx(y)}" y="${top-14}" text-anchor="middle">${y}</text>`;
+ s+=`<line x1="${sx(NOW)}" x2="${sx(NOW)}" y1="${top-8}" y2="${Hh-24}" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3"/><text class="lbl" x="${sx(NOW)}" y="${Hh-10}" text-anchor="middle">today</text>`;
+ s+=`<defs><pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--warn);stroke-width:2"/></pattern></defs>`;
+ L.forEach((r,i)=>{const y=top+i*rh,col=r.how==='broken'?'var(--bad)':r.how==='retired'||r.how==='care'?'var(--warn)':'var(--good)';const yrs=r.to-r.from;
+  s+=`<g class="lf-row" data-n="${esc(r.d.n)}" style="cursor:pointer"><rect x="0" y="${y-2}" width="760" height="${rh}" fill="transparent"/><text x="${left-8}" y="${y+12}" text-anchor="end" style="font-size:12px">${esc(r.d.n)}</text>`;
+  s+=`<rect x="${sx(r.from)}" y="${y+2}" width="${Math.max(3,sx(r.to)-sx(r.from))}" height="${rh-8}" rx="3" style="fill:${col};opacity:.85"/>`;
+  if(r.how==='pq')s+=`<rect x="${sx(r.from)}" y="${y+2}" width="${sx(NOW)-sx(r.from)}" height="${rh-8}" rx="3" style="fill:var(--good);opacity:.85"/><rect x="${sx(NOW)}" y="${y+2}" width="${sx(2035)-sx(NOW)}" height="${rh-8}" rx="3" fill="url(#hatch)"/>`;
+  s+=`<text class="lbl" x="${sx(r.how==='pq'?2035:r.to)+6}" y="${y+12}">${r.d.life[1]===null?(r.how==='pq'?'quantum-vulnerable':'in use'):yrs+' yr'}</text></g>`});
+ svg.innerHTML=s;
+ svg.querySelectorAll('.lf-row').forEach(g=>g.onclick=()=>openEntry(g.dataset.n));}
+document.querySelector('#lf-sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));life()});
+
+/* ---- filterable timeline ---- */
+const on=new Set(Object.keys(CAT));let st='all';
+$('#tm-cats').innerHTML=Object.entries(CAT).map(([k,[l,c]])=>`<button class="btn tm-cat" data-c="${k}" aria-pressed="true" style="--cc:${c}"><i></i>${l}</button>`).join('');
+$('#tm-cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;
+ if(on.size===Object.keys(CAT).length){on.clear();on.add(k)}else if(on.has(k)){on.delete(k);if(!on.size)Object.keys(CAT).forEach(x=>on.add(x))}else on.add(k);
+ $$('.tm-cat').forEach(x=>x.setAttribute('aria-pressed',on.has(x.dataset.c)));draw()};
+$('#tm-st').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));st=b.dataset.s;draw()};
+$('#tm-q').oninput=draw;
+const CHN={classical:'Ch. 01',maths:'Ch. 02',block:'Ch. 03',stream:'Ch. 04',hash:'Ch. 05',pubkey:'Ch. 06',sign:'Ch. 07',attacks:'Ch. 08',protocols:'Ch. 09',future:'Ch. 10',vehicle:'Ch. 11'};
+function card(d){const [cl,cc]=CAT[d.c],[sl,sc]=ST[d.s];const id='tm-'+d.n.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+ return `<details class="tm-i" id="${id}" style="--cc:${cc}"><summary><span class="tm-y">${esc(d.yl)}</span><span class="tm-dot"></span><span class="tm-b"><span class="tm-n">${esc(d.n)}</span><span class="tm-w">${esc(d.w)}</span><span class="tm-tags"><span class="chip" style="background:color-mix(in srgb,${cc} 14%,transparent);color:${cc}">${d.c==='ms'?'Milestone':cl}</span>${d.s!=='ms'?`<span class="chip ${sc}">${sl}</span>`:''}</span></span></summary>
+ <div class="tm-d"><p class="small muted" style="margin:0 0 8px">${esc(d.who)}</p>${d.p.length||d.m.length?`<div class="tm-sw"><div><b class="tm-h good">Strengths</b><ul>${d.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b class="tm-h bad">Weaknesses</b><ul>${d.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}
+ <p style="margin:8px 0 0"><b>${d.s==='broken'?'How it fell':d.s==='ms'?'Why it matters':'Status today'}:</b> ${esc(d.f)} ${d.ch?`<a href="#${d.ch}">Read more in ${CHN[d.ch]} →</a>`:''}</p></div></details>`}
+function draw(){const q=$('#tm-q').value.trim().toLowerCase();
+ const L=D.filter(d=>on.has(d.c)&&(st==='all'||d.s===st)&&(!q||[d.n,d.w,d.who,d.f,d.yl,...d.p,...d.m].join(' ').toLowerCase().includes(q)));
+ let out='',era='';const eraOf=y=>y<1900?'Classical era':y<1970?'Machines and mathematics':y<2000?'The public-key revolution':y<2016?'The internet era':'The post-quantum era';
+ L.forEach(d=>{const e=eraOf(d.y);if(e!==era){era=e;out+=`<div class="tm-era">${e}</div>`}out+=card(d)});
+ $('#tm-list').innerHTML=out||'<p class="muted">Nothing matches these filters.</p>';
+ $('#tm-count').textContent=`${L.length} of ${D.length} entries`;}
+function openEntry(n){on.clear();Object.keys(CAT).forEach(x=>on.add(x));$$('.tm-cat').forEach(x=>x.setAttribute('aria-pressed','true'));st='all';$$('#tm-st button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='all'));$('#tm-q').value='';draw();
+ const el=document.getElementById('tm-'+n.replace(/[^a-z0-9]+/gi,'-').toLowerCase());if(el){el.open=true;el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}
+$('#tm-open').onclick=()=>{const all=$$('.tm-i');const open=!all.every(x=>x.open);all.forEach(x=>x.open=open);$('#tm-open').textContent=open?'Collapse all':'Expand all'};
+
+/* ---- comparison table: the main systems ---- */
+const CMP=['DES','Triple DES','AES (Rijndael)','RC4','ChaCha20 (Salsa20 family)','MD5','SHA-1','SHA-2','SHA-3 (Keccak)','RSA','Diffie–Hellman','Elliptic-curve cryptography','TLS 1.3','ML-KEM, ML-DSA, SLH-DSA'];
+$('#tm-cmp').innerHTML='<thead><tr><th>System</th><th class="num">Year</th><th>Main strength</th><th>Main weakness</th><th>Status</th></tr></thead><tbody>'+CMP.map(n=>{const d=D.find(x=>x.n===n);const [sl,sc]=ST[d.s];return `<tr><td><b>${esc(d.n)}</b></td><td class="num">${esc(d.yl)}</td><td>${esc(d.p[0]||'')}</td><td>${esc(d.m[0]||'')}</td><td><span class="chip ${sc}">${sl}</span></td></tr>`}).join('')+'</tbody>';
+
+life();draw();
+})();
 
 </script>
 <script>
