@@ -709,7 +709,7 @@ sync();})();
   <p class="lede">A stream cipher imitates the one-time pad: a short key and a nonce seed a generator that produces a long pseudorandom keystream, and the plaintext is XORed with it bit by bit. Everything then depends on the keystream being unpredictable, and on never using the same keystream twice.</p>
   <p class="ref">Lectures <span class="lec">L9</span><span class="lec">L10</span><span class="lec">L11</span><span class="lec">L51</span><span class="lec">L52</span> · RFC 8439 (ChaCha20-Poly1305) · NIST SP 800-90A/B (random bit generators).</p>
 
-  <h2>Randomness</h2>
+  <h2 id="randomness">Randomness</h2>
   <div class="tbl"><table>
     <thead><tr><th>Source</th><th>How it works</th><th>Use in cryptography</th></tr></thead>
     <tbody>
@@ -781,7 +781,7 @@ sync();})();
   <p class="lede">A hash function squeezes a message of any length into a short fixed-length fingerprint. A MAC adds a secret key, so the fingerprint can only be made, or checked, by someone who holds the key. Between them they provide integrity and authentication for almost every protocol in this guide.</p>
   <p class="ref">Lectures <span class="lec">L36</span><span class="lec">L40</span><span class="lec">L41</span><span class="lec">L42</span><span class="lec">L43</span> · FIPS 180-4 (SHA-2) · FIPS 202 (SHA-3) · RFC 2104 (HMAC) · NIST SP 800-38B / RFC 4493 (CMAC).</p>
 
-  <h2>What a cryptographic hash must resist</h2>
+  <h2 id="hash-properties">What a cryptographic hash must resist</h2>
   <div class="tbl"><table>
     <thead><tr><th>Property</th><th>Hard to…</th><th>Generic cost for an n-bit hash</th></tr></thead>
     <tbody>
@@ -800,7 +800,7 @@ sync();})();
     <div class="fig-f">SHA-1 (160 bits) should need about 2⁸⁰ work for a collision; cryptanalysis cut it to about 2⁶³, and the SHAttered team published two different PDFs with the same SHA-1 hash in 2017. MD5 collisions take seconds on a laptop.</div>
   </figure>
 
-  <h2>How hashes are built</h2>
+  <h2 id="hash-construction">How hashes are built</h2>
   <div class="cols">
     <div><h3>Merkle–Damgård (MD5, SHA-1, SHA-2)</h3><p>Pad the message, split it into blocks, and chain a <b>compression function</b> f: H<sub>i</sub> = f(H<sub>i−1</sub>, M<sub>i</sub>). If f is collision resistant, so is the hash. The final state <i>is</i> the output, which allows <b>length-extension</b> attacks: from H(k‖m) anyone can compute H(k‖m‖pad‖x). That is why H(key ‖ message) is not a safe MAC.</p></div>
     <div><h3>Sponge (SHA-3 / Keccak)</h3><p>A large state (1600 bits) is split into a <b>rate</b> part that absorbs message blocks and a hidden <b>capacity</b> part. After absorbing, the state is permuted and output is "squeezed" from the rate. Because the capacity is never output, length extension is impossible. SHA-3 was standardised in 2015 as a structurally different backup to SHA-2, not because SHA-2 was broken.</p></div>
@@ -839,7 +839,7 @@ sync();})();
     <div class="fig-f">Computed by this page's own SHA-256 implementation, checked against the FIPS 180-4 examples. A good hash behaves like a random function: the two outputs should differ in about 128 bits, whatever the size of the input change.</div>
   </figure>
 
-  <h2>Message authentication codes</h2>
+  <h2 id="mac">Message authentication codes</h2>
   <p>A hash alone proves nothing about the sender: anyone can recompute it. A <b>MAC</b> takes a key: tag = MAC<sub>K</sub>(m). The receiver recomputes the tag with the same key and compares. A forger who has seen many valid pairs still cannot produce a new one (<b>existential unforgeability</b>).</p>
   <div class="tbl"><table>
     <thead><tr><th>MAC</th><th>Built from</th><th>Construction</th><th>Notes</th></tr></thead>
@@ -968,7 +968,7 @@ sync();})();
   <p class="lede">A digital signature is the public-key counterpart of a MAC: only the private-key holder can create it, and anyone with the public key can check it. That gives non-repudiation, and it lets a vehicle check software from its manufacturer without holding any secret. The hard part is not the mathematics but the keys: getting the right public key to the right party, and keeping private keys private.</p>
   <p class="ref">Lectures <span class="lec">L37</span><span class="lec">L38</span><span class="lec">L39</span><span class="lec">L44</span><span class="lec">L45</span><span class="lec">L53</span> · FIPS 186-5 (DSS, 2023) · RFC 8032 (EdDSA) · RFC 5280 (X.509) · RFC 4120 (Kerberos).</p>
 
-  <h2>Hash, then sign</h2>
+  <h2 id="signatures">Hash, then sign</h2>
   <p>Signatures are always computed over a hash of the message, H(m): it makes the input a fixed size, it is faster, and it stops algebraic forgeries. The signature is then only as strong as the hash's collision resistance, which is why SHA-1 signatures were retired.</p>
   <figure class="fig" id="sig">
     <div class="fig-h"><span class="cap"><b>Fig. 7.1</b> · RSA signature on a SHA-256 hash, then verification. Tamper with the message or the signature.</span></div>
@@ -991,7 +991,7 @@ sync();})();
       <tr><td><b>ML-DSA, SLH-DSA</b></td><td>Lattices, hashes</td><td class="num">2.4 kB, 7.9 kB+</td><td>Post-quantum (Chapter 10)</td></tr>
     </tbody></table></div>
 
-  <h2>Distributing keys</h2>
+  <h2 id="pki">Distributing keys</h2>
   <div class="cols">
     <div><h3>Symmetric: key distribution centres</h3><p>Each user shares one long-term key with a trusted <b>KDC</b>, which issues fresh session keys on request. The <b>Needham–Schroeder</b> protocol (1978) does this, but its original form allowed replay of an old session key; adding timestamps or nonces fixes it. <b>Kerberos</b> builds on the fixed version: you log in once to get a ticket-granting ticket, and then present tickets to services without sending your password again. It is still the basis of Windows domain login.</p></div>
     <div><h3>Public: certificates and PKI</h3><p>A public key is only useful if you know whose it is. An <b>X.509 certificate</b> binds a name to a public key and is signed by a <b>certificate authority</b>. The verifier walks the chain up to a root it already trusts, and checks validity dates, intended usage and revocation status (CRL or OCSP). PGP replaces the CA hierarchy with a <b>web of trust</b> in which users sign each other's keys.</p></div>
@@ -1074,7 +1074,7 @@ sync();})();
   <h3>Attacks on stream ciphers</h3>
   <p><b>Correlation attacks</b> (Siegenthaler, 1985) target combiners whose output agrees with one internal LFSR more often than chance, then solve that LFSR alone. <b>Algebraic attacks</b> write the output as low-degree equations in the key bits and solve them. Both are why modern stream ciphers have large nonlinear state.</p>
 
-  <h2>Implementation attacks</h2>
+  <h2 id="implementation-attacks">Implementation attacks</h2>
   <div class="tbl"><table>
     <thead><tr><th>Attack</th><th>What leaks</th><th>Classic result</th><th>Countermeasure</th></tr></thead>
     <tbody>
@@ -1126,7 +1126,7 @@ sync();})();
       <tr><td><b>Link</b></td><td>MACsec (802.1AE), WPA3</td><td>Each hop on a LAN segment</td><td>Data is in clear inside every switch</td></tr>
     </tbody></table></div>
 
-  <h2>From SSL to TLS 1.3</h2>
+  <h2 id="tls13">From SSL to TLS 1.3</h2>
   <p>Netscape's SSL (1995) became TLS in 1999. Every version up to 1.2 accumulated optional features that later became attacks: export ciphers (FREAK, Logjam), CBC padding oracles (POODLE, Lucky 13), RC4 biases, RSA key transport without forward secrecy. SSL 2.0 and 3.0 are prohibited, and TLS 1.0 and 1.1 were formally deprecated in 2021 (RFC 8996). <b>TLS 1.3</b> (2018) was a clean-up: only AEAD ciphers, only ephemeral (EC)DHE key exchange, the handshake encrypted after the first message, and one round trip instead of two.</p>
   <figure class="fig" id="tls">
     <div class="fig-h"><span class="cap"><b>Fig. 9.1</b> · TLS handshake, message by message</span>
@@ -1160,7 +1160,7 @@ sync();})();
     <div class="fig-f">The order is sign, compress, encrypt. Signing first means the signature covers the plaintext the sender actually wrote; compressing before encrypting removes redundancy and shortens the message. The receiver reverses each step. S/MIME does the same job with X.509 certificates instead of the web of trust.</div>
   </figure>
 
-  <h2>IPsec</h2>
+  <h2 id="ipsec">IPsec</h2>
   <div class="tbl"><table>
     <thead><tr><th></th><th>AH (Authentication Header, IP proto 51)</th><th>ESP (Encapsulating Security Payload, IP proto 50)</th></tr></thead>
     <tbody>
@@ -1211,7 +1211,7 @@ sync();})();
       <tr><td><b>Functional encryption (FE)</b></td><td>A key for function f lets the holder learn f(x) from an encryption of x, and nothing else. IBE and ABE are special cases.</td><td>A master authority</td><td>Computing statistics over private data; mostly research</td></tr>
     </tbody></table></div>
 
-  <h2>The quantum threat</h2>
+  <h2 id="quantum-threat">The quantum threat</h2>
   <div class="tbl"><table>
     <thead><tr><th>Algorithm</th><th>What it does</th><th>Impact</th></tr></thead>
     <tbody>
@@ -1220,7 +1220,7 @@ sync();})();
     </tbody></table></div>
   <p>No machine today can run Shor's algorithm at cryptographic sizes. The urgency comes from <b>harvest now, decrypt later</b>: traffic recorded today can be decrypted once such a machine exists. Anything that must stay secret, or be verifiable, for 10–20 years needs to move first.</p>
 
-  <h2>The NIST post-quantum standards</h2>
+  <h2 id="pqc">The NIST post-quantum standards</h2>
   <div class="tbl"><table>
     <thead><tr><th>Standard</th><th>Type</th><th>Based on</th><th>Public key / output size (level 1–3)</th></tr></thead>
     <tbody>
@@ -1262,7 +1262,7 @@ sync();})();
   <p class="lede">A modern car has a hundred or more ECUs, several networks, and connections to phones, chargers, workshops and the manufacturer's cloud. Each of those links uses the algorithms in this guide under tight limits: small CAN frames, millisecond deadlines, cheap microcontrollers and a lifetime of fifteen years or more.</p>
   <p class="ref">Companion to Chapter 10, Cybersecurity, of the <a href="https://vaishakrajeev.github.io/Guide-to-Automotive-Electronics/#security" target="_blank" rel="noopener">Guide to Automotive Electronics</a>, which covers ISO/SAE 21434, UN R155/R156, TARA and the UDS security simulators.</p>
 
-  <h2>Where each algorithm is used</h2>
+  <h2 id="vehicle-algorithms">Where each algorithm is used</h2>
   <div class="tbl"><table>
     <thead><tr><th>Use case</th><th>Cryptography</th><th>Standard</th><th>Background here</th></tr></thead>
     <tbody>
@@ -1295,7 +1295,7 @@ sync();})();
     <div class="fig-f">The MAC input is Data ID ‖ payload ‖ full freshness value, which follows the AUTOSAR SecOC profile in outline. The receiver keeps its own counter, rebuilds the full freshness value from the transmitted low bits, and accepts only values larger than the last accepted one. Exact layouts, profiles and counter handling are defined per OEM, so treat this as a model of the principle.</div>
   </figure>
 
-  <h2>Hardware trust anchors</h2>
+  <h2 id="trust-anchors">Hardware trust anchors</h2>
   <div class="tbl"><table>
     <thead><tr><th>Anchor</th><th>What it provides</th><th>Typical place</th></tr></thead>
     <tbody>
